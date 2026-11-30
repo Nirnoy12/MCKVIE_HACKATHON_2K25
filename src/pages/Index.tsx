@@ -2,15 +2,18 @@ import Layout from '@/components/Layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
   Calendar,
   Users,
   Trophy,
   Clock,
   Zap,
+  Globe,
   Code,
   Rocket,
-  Star
+  Star,
+  Megaphone
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import heroImage from '@/assets/halloween-hero-bg.jpg';
@@ -20,10 +23,11 @@ import Countdown from '@/components/ui/countdown';
 
 const Index = () => {
   const stats = [
-    { icon: Users, label: "Participants", value: "200+", color: "text-neon-green" },
-    { icon: Trophy, label: "Prize Pool", value: "₹20k+", color: "text-neon-orange" },
+    { icon: Users, label: "Participants", value: "300", color: "text-neon-green" },
+    { icon: Trophy, label: "Prize Pool", value: "₹24k+", color: "text-neon-orange" },
+    { icon: Globe, label: "Outside College Teams", value: "100", color: "text-neon-green" },
+    { icon: Code, label: "Problem Statements", value: "12", color: "text-neon-orange" },
     { icon: Clock, label: "Coding Hours", value: "12", color: "text-halloween-orange" },
-    { icon: Code, label: "Projects", value: "10+", color: "text-neon-green" },
   ];
 
   const features = [
@@ -89,11 +93,23 @@ const Index = () => {
           <div className="absolute bottom-20 right-32 text-4xl animate-float" style={{ animationDelay: '4s' }}>🕸️</div>
         </div>
 
-        <div className="container mx-auto px-4 text-center relative z-10">
+        <div className="container mx-auto px-4 pt-24 pb-16 text-center relative z-10">
           <div className="max-w-4xl mx-auto">
+            <Alert className="mb-8 border-2 border-neon-orange bg-spooky-darker/90 text-spooky-light shadow-[0_0_25px_rgba(255,107,0,0.35)] text-left backdrop-blur-md">
+              <Megaphone className="h-5 w-5 text-neon-orange animate-bounce" />
+              <AlertTitle className="text-lg md:text-xl font-bold text-neon-orange tracking-wide">
+                MCKVIE Hackathon Scheduled in 2027 — New Website Link Deploying Soon!
+              </AlertTitle>
+              <AlertDescription className="text-sm md:text-base text-spooky-light/90 mt-1">
+                Our next edition starts on{" "}
+                <span className="font-semibold text-[#A3FF03]">March 13, 2027 at 10:00 AM</span>.
+                A new website link will be deployed soon — stay tuned!
+              </AlertDescription>
+            </Alert>
+
             <Badge className="bg-neon-orange text-spooky-dark text-lg px-6 py-2 mb-8 animate-glow">
               <Calendar className="w-5 h-5 mr-2" />
-              October 17, 2025
+              March 13, 2027 • 10:00 AM
             </Badge>
 
             <h1 className="text-7xl md:text-10xl font-spooky text-gradient-neon mb-6 leading-none animate-glow">
@@ -110,8 +126,8 @@ const Index = () => {
               Where ideas spark, prototypes shine, and Vibe Coding turns vision into reality — welcome to MCKVIE Hackathon 2K25!
             </p>
 
-            <p className="text-2xl md:text-3xl text-[#A3FF03] mb-4 font-light">Registration Ended</p>
-            <Countdown />
+            <p className="text-2xl md:text-3xl text-[#A3FF03] mb-4 font-light">Starts March 13, 2027 at 10:00 AM</p>
+            <Countdown targetDate="2027-03-13T10:00:00+05:30" />
 
             <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
               <Link to="">
@@ -126,11 +142,11 @@ const Index = () => {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
               {stats.map((stat, index) => (
                 <div
                   key={index}
-                  className="text-center animate-float"
+                  className={`text-center animate-float ${index === stats.length - 1 ? 'col-span-2 md:col-span-1' : ''}`}
                   style={{ animationDelay: `${index * 0.5}s` }}
                 >
                   <stat.icon className={`w-8 h-8 mx-auto mb-2 ${stat.color} animate-bob`} />

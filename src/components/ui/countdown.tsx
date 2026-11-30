@@ -1,9 +1,13 @@
 
 import { useEffect, useState } from 'react';
 
-const Countdown = () => {
-  // Set your event date/time here (Oct 03, 2025, 11:59 PM)
-  const eventDate = new Date('2025-10-09T23:59:59+05:30').getTime();
+interface CountdownProps {
+  targetDate?: string;
+}
+
+const Countdown = ({ targetDate = '2027-03-13T10:00:00+05:30' }: CountdownProps) => {
+  // Event date/time in IST (default: March 13, 2027, 10:00 AM)
+  const eventDate = new Date(targetDate).getTime();
   const [timeLeft, setTimeLeft] = useState(getTimeLeft());
 
   function getTimeLeft() {
@@ -25,11 +29,12 @@ const Countdown = () => {
   }
 
   useEffect(() => {
+    setTimeLeft(getTimeLeft());
     const timer = setInterval(() => {
       setTimeLeft(getTimeLeft());
     }, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [eventDate]);
 
   return (
     <div className="text-2xl sm:text-3xl md:text-4xl text-[#A3FF03] mb-8 font-mono animate-flicker">
